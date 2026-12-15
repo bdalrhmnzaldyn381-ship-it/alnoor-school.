@@ -632,7 +632,7 @@
         </div>
 
         <div id="db-error-banner" class="alert-error hidden">
-          ⚠️ تعذر الوصول إلى بيانات Firestore. تأكد من تفعيل Firestore وضبط قواعد الأمان (Security Rules) ووضع firebaseConfig.
+          ⚠️ تعذر الوصول إلى بيانات Firestore. تأكد من تفعيل Firestore وضبط قواعد الأمان (Security Rules) في لوحة Firebase.
         </div>
 
         <div class="stats-grid">
@@ -917,14 +917,13 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // ⚠️ استبدل القيم التالية ببيانات مشروعك من لوحة تحكم Firebase
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDwITTVobGnYLLAxqE6IB3rwnE1CK0F1ts",
+      authDomain: "alnoor-school-b8465.firebaseapp.com",
+      projectId: "alnoor-school-b8465",
+      storageBucket: "alnoor-school-b8465.firebasestorage.app",
+      messagingSenderId: "312156827759",
+      appId: "1:312156827759:web:15c6e37010ef839489dd9a"
     };
 
     let auth = null;
@@ -940,7 +939,7 @@
       setupAuthListener();
     } catch (err) {
       console.error("Firebase Init Error:", err);
-      showAuthError("تعذر تهيئة Firebase. تأكد من وضع مفاتيح firebaseConfig الصحيحة في الكود.");
+      showAuthError("تعذر تهيئة Firebase: " + err.message);
     }
 
     function showAuthError(msg) {
@@ -1016,6 +1015,7 @@
         else if (err.code === "auth/weak-password") friendlyMsg = "كلمة المرور يجب أن تتكون من 6 أحرف على الأقل.";
         else if (err.code === "auth/invalid-credential") friendlyMsg = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
         else if (err.code === "auth/operation-not-allowed") friendlyMsg = "يرجى تفعيل Email/Password من قسم Authentication في لوحة Firebase.";
+        else if (err.code === "auth/unauthorized-domain") friendlyMsg = "يرجى إضافة نطاق GitHub في Authorized domains داخل لوحة Firebase.";
         showAuthError(friendlyMsg);
       } finally {
         submitBtn.disabled = false;
