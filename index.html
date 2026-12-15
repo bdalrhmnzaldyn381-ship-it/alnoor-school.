@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام إدارة ثانوية النور للبنات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-dark: #5b21b6;
+      --secondary: #db2777;
+      --accent-soft: #fdf2f8;
+      --bg-page: #f5f3ff;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(109, 40, 217, 0.1), 0 8px 10px -6px rgba(109, 40, 217, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= الواجهة الأولى: تسجيل الدخول ================= */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, rgba(219, 39, 119, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(109, 40, 217, 0.15), transparent 45%);
+    }
+
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(109, 40, 217, 0.1);
+      text-align: center;
+    }
+
+    .school-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 10px 20px rgba(219, 39, 119, 0.25);
+    }
+
+    .login-card h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .login-card p.subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+      background: #fafafa;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-page);
+    }
+
+    .auth-toggle {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .auth-toggle button {
+      background: none;
+      border: none;
+      color: var(--secondary);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ================= الهيكل العام بعد الدخول ================= */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(91, 33, 182, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .brand h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      font-size: 12px;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .sync-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-btn.logout-btn {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-btn.logout-btn:hover {
+      background: var(--danger);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px 40px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .page-header h3 {
+      font-size: 24px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* البطاقات الإحصائية */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-card.pink { border-right-color: var(--secondary); }
+    .stat-card.green { border-right-color: var(--success); }
+    .stat-card.amber { border-right-color: var(--warning); }
+
+    .stat-info span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-info strong {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-emoji {
+      font-size: 30px;
+      background: var(--bg-page);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* بطاقة المحتوى */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    /* أدوات البحث والتصفية */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .toolbar select {
+      width: 200px;
+    }
+
+    /* الجداول */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--bg-page);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    tr:hover td {
+      background: #faf5ff;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-sci { background: #ede9fe; color: #5b21b6; }
+    .badge-lit { background: #fce7f3; color: #be185d; }
+    .badge-gen { background: #e0f2fe; color: #0369a1; }
+    .badge-active { background: #d1fae5; color: #065f46; }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-edit {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-edit:hover {
+      background: #ddd6fe;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-delete:hover {
+      background: #fecaca;
+    }
+
+    /* ================= نافذة التعديل المنبثقة (Modal) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 580px;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h4 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* ================= الواجهة الثالثة: التسجيل ================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .alert-success {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid #fecaca;
+      text-align: right;
+    }
+
+    /* ================= الواجهة الرابعة: التقرير ================= */
+    .progress-row {
+      margin-bottom: 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    @media print {
+      .topbar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. الواجهة الأولى: تسجيل الدخول السحابي ==================== -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="school-badge">🎓</div>
+      <h1>ثانوية النور للبنات</h1>
+      <p class="subtitle" id="auth-subtitle">بوابة الإدارة وشؤون الطالبات - تسجيل الدخول</p>
+
+      <div id="auth-error" class="alert-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">البريد الإلكتروني للإدارة</label>
+          <input type="email" id="username" class="form-control" placeholder="admin@alnoor.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">كلمة المرور (6 أحرف فأكثر)</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" minlength="6" required />
+        </div>
+
+        <div class="form-group">
+          <label for="role">الصفة الوظيفية</label>
+          <select id="role" class="form-control">
+            <option value="مديرة المدرسة">مديرة المدرسة</option>
+            <option value="مسؤولة التسجيل">مسؤولة التسجيل</option>
+            <option value="مرشدة طلابية">مرشدة طلابية</option>
+          </select>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary">تسجيل الدخول إلى النظام</button>
+      </form>
+
+      <div class="auth-toggle">
+        <span id="auth-toggle-text">ليس لديكِ حساب إداري بعد؟</span>
+        <button type="button" id="auth-toggle-btn">إنشاء حساب جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== الهيكل الرئيسي للتطبيق ==================== -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏫</div>
+        <div>
+          <h2>ثانوية النور للبنات</h2>
+          <span id="logged-user-info">مرحباً بكِ في نظام شؤون الطالبات</span>
+          <span id="cloud-status" class="sync-badge">☁️ متصل بالسحابة</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-target="students-view">👩‍🎓 الطالبات</button>
+        <button class="nav-btn" data-target="register-view">📝 التسجيل</button>
+        <button class="nav-btn" data-target="reports-view">📊 التقرير</button>
+        <button class="nav-btn logout-btn" id="logout-btn">🚪 خروج</button>
+      </nav>
+    </header>
+
+    <main class="container">
+
+      <!-- ==================== 2. الواجهة الثانية: الطالبات ==================== -->
+      <section id="students-view">
+        <div class="page-header">
+          <div>
+            <h3>سجل الطالبات</h3>
+            <p>عرض والبحث وتعديل بيانات طالبات المرحلة الثانوية</p>
+          </div>
+          <button class="btn btn-primary" style="width:auto;" onclick="window.switchTab('register-view')">+ تسجيل طالبة جديدة</button>
+        </div>
+
+        <div id="db-error-banner" class="alert-error hidden">
+          ⚠️ تعذر الوصول إلى بيانات Firestore. تأكد من تفعيل Firestore وضبط قواعد الأمان (Security Rules) ووضع firebaseConfig.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <span>إجمالي الطالبات</span>
+              <strong id="stat-total">0</strong>
+            </div>
+            <div class="stat-emoji">👩‍🎓</div>
+          </div>
+          <div class="stat-card pink">
+            <div class="stat-info">
+              <span>المسار العلمي</span>
+              <strong id="stat-sci">0</strong>
+            </div>
+            <div class="stat-emoji">🔬</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-info">
+              <span>المسار الأدبي</span>
+              <strong id="stat-lit">0</strong>
+            </div>
+            <div class="stat-emoji">📚</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <span>المتفوقات (+90%)</span>
+              <strong id="stat-top">0</strong>
+            </div>
+            <div class="stat-emoji">🌟</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="search-input" class="form-control" placeholder="ابحثي باسم الطالبة أو الرقم الأكاديمي..." />
+            <select id="grade-filter" class="form-control">
+              <option value="all">جميع الصفوف</option>
+              <option value="الأول الثانوي">الأول الثانوي</option>
+              <option value="الثاني الثانوي">الثاني الثانوي</option>
+              <option value="الثالث الثانوي">الثالث الثانوي</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>الرقم الأكاديمي</th>
+                  <th>اسم الطالبة</th>
+                  <th>الصف الدراسي</th>
+                  <th>المسار</th>
+                  <th>المعدل</th>
+                  <th>هاتف ولي الأمر</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody">
+                <tr>
+                  <td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">جاري تحميل البيانات من السحابة...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. الواجهة الثالثة: التسجيل ==================== -->
+      <section id="register-view" class="hidden">
+        <div class="page-header">
+          <div>
+            <h3>تسجيل طالبة جديدة</h3>
+            <p>أدخلي بيانات الطالبة لحفظها في قاعدة البيانات السحابية</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="register-alert" class="alert-success hidden">
+            ✅ تم حفظ الطالبة في السحابة بنجاح وإضافتها إلى سجل الطالبات والتقارير!
+          </div>
+
+          <form id="register-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="st-name">اسم الطالبة الكامل *</label>
+                <input type="text" id="st-name" class="form-control" placeholder="مثال: سلمى عبد الرحمن أحمد" required />
+              </div>
+
+              <div class="form-group">
+                <label for="st-id">الرقم الأكاديمي *</label>
+                <input type="text" id="st-id" class="form-control" placeholder="مثال: 2026109" required />
+              </div>
+
+              <div class="form-group">
+                <label for="st-grade">الصف الدراسي *</label>
+                <select id="st-grade" class="form-control" required>
+                  <option value="الأول الثانوي">الأول الثانوي</option>
+                  <option value="الثاني الثانوي">الثاني الثانوي</option>
+                  <option value="الثالث الثانوي">الثالث الثانوي</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="st-track">التخصص / المسار *</label>
+                <select id="st-track" class="form-control" required>
+                  <option value="علمي">علمي</option>
+                  <option value="أدبي">أدبي</option>
+                  <option value="عام">عام (الأول ثانوي)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="st-gpa">المعدل التراكمي (%) *</label>
+                <input type="number" id="st-gpa" class="form-control" min="50" max="100" step="0.5" placeholder="مثال: 92" required />
+              </div>
+
+              <div class="form-group">
+                <label for="st-phone">رقم هاتف ولي الأمر *</label>
+                <input type="tel" id="st-phone" class="form-control" placeholder="09xxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 8px;">
+              <label for="st-notes">ملاحظات إضافية (السكن / الحالة الصحية)</label>
+              <textarea id="st-notes" class="form-control" rows="3" placeholder="اكتبي أي ملاحظات خاصة بالطالبة..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="submit" id="save-btn" class="btn btn-primary" style="width: auto; padding: 12px 32px;">حفظ وتسجيل الطالبة</button>
+              <button type="reset" class="btn btn-outline">مسح الحقول</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== 4. الواجهة الرابعة: التقرير ==================== -->
+      <section id="reports-view" class="hidden">
+        <div class="page-header">
+          <div>
+            <h3>التقرير الإحصائي العام</h3>
+            <p>ملخص توزيع الطالبات والأداء الأكاديمي في المدرسة</p>
+          </div>
+          <button class="btn btn-primary no-print" style="width:auto;" onclick="window.print()">🖨️ طباعة التقرير</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <span>متوسط التحصيل العام</span>
+              <strong id="rep-avg-gpa">0%</strong>
+            </div>
+            <div class="stat-emoji">📈</div>
+          </div>
+          <div class="stat-card pink">
+            <div class="stat-info">
+              <span>نسبة الحضور المدرسية</span>
+              <strong>96.5%</strong>
+            </div>
+            <div class="stat-emoji">📅</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <span>لوحة الشرف (+90%)</span>
+              <strong id="rep-honor-count">0</strong>
+            </div>
+            <div class="stat-emoji">🏆</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-bottom: 18px; color: var(--primary-dark); font-size: 18px;">توزيع الطالبات حسب الصفوف الدراسية</h4>
+          <div id="grade-distribution"></div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-bottom: 16px; color: var(--primary-dark); font-size: 18px;">قائمة الطالبات المتفوقات (لوحة الشرف)</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>اسم الطالبة</th>
+                  <th>الصف</th>
+                  <th>المسار</th>
+                  <th>المعدل</th>
+                  <th>التقدير</th>
+                </tr>
+              </thead>
+              <tbody id="honor-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== نافذة تعديل بيانات الطالبة (Modal) ==================== -->
+  <div id="edit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4>تعديل بيانات الطالبة</h4>
+        <button type="button" class="close-modal" onclick="window.closeEditModal()">✕</button>
+      </div>
+
+      <form id="edit-form">
+        <input type="hidden" id="edit-doc-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="edit-name">اسم الطالبة الكامل *</label>
+            <input type="text" id="edit-name" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-id">الرقم الأكاديمي *</label>
+            <input type="text" id="edit-id" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-grade">الصف الدراسي *</label>
+            <select id="edit-grade" class="form-control" required>
+              <option value="الأول الثانوي">الأول الثانوي</option>
+              <option value="الثاني الثانوي">الثاني الثانوي</option>
+              <option value="الثالث الثانوي">الثالث الثانوي</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-track">التخصص / المسار *</label>
+            <select id="edit-track" class="form-control" required>
+              <option value="علمي">علمي</option>
+              <option value="أدبي">أدبي</option>
+              <option value="عام">عام (الأول ثانوي)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-gpa">المعدل التراكمي (%) *</label>
+            <input type="number" id="edit-gpa" class="form-control" min="50" max="100" step="0.5" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-phone">رقم هاتف ولي الأمر *</label>
+            <input type="tel" id="edit-phone" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 8px;">
+          <label for="edit-notes">ملاحظات إضافية</label>
+          <textarea id="edit-notes" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px;">
+          <button type="button" class="btn btn-outline" onclick="window.closeEditModal()">إلغاء</button>
+          <button type="submit" id="update-btn" class="btn btn-primary" style="width: auto;">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== كود التشغيل السحابي (Firebase Auth + Firestore) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // ⚠️ استبدل القيم التالية ببيانات مشروعك من لوحة تحكم Firebase
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    let auth = null;
+    let db = null;
+    let students = [];
+    let unsubscribeStudents = null;
+    let isRegisterMode = false;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      setupAuthListener();
+    } catch (err) {
+      console.error("Firebase Init Error:", err);
+      showAuthError("تعذر تهيئة Firebase. تأكد من وضع مفاتيح firebaseConfig الصحيحة في الكود.");
+    }
+
+    function showAuthError(msg) {
+      const errBox = document.getElementById("auth-error");
+      errBox.textContent = msg;
+      errBox.classList.remove("hidden");
+    }
+
+    // التبديل بين وضع تسجيل الدخول وإنشاء حساب إداري جديد
+    document.getElementById("auth-toggle-btn").addEventListener("click", () => {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("auth-error").classList.add("hidden");
+      document.getElementById("auth-subtitle").textContent = isRegisterMode
+        ? "إنشاء حساب إداري جديد في النظام"
+        : "بوابة الإدارة وشؤون الطالبات - تسجيل الدخول";
+      document.getElementById("auth-submit-btn").textContent = isRegisterMode
+        ? "إنشاء الحساب والدخول"
+        : "تسجيل الدخول إلى النظام";
+      document.getElementById("auth-toggle-text").textContent = isRegisterMode
+        ? "لديكِ حساب مسجل مسبقاً؟"
+        : "ليس لديكِ حساب إداري بعد؟";
+      document.getElementById("auth-toggle-btn").textContent = isRegisterMode
+        ? "تسجيل الدخول"
+        : "إنشاء حساب جديد";
+    });
+
+    // مراقبة حالة تسجيل الدخول تلقائياً
+    function setupAuthListener() {
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          const savedRole = localStorage.getItem("alnoor_user_role") || "إدارة المدرسة";
+          document.getElementById("logged-user-info").textContent = `${user.email} (${savedRole})`;
+          document.getElementById("login-view").classList.add("hidden");
+          document.getElementById("app-shell").classList.remove("hidden");
+          listenToStudents();
+        } else {
+          if (unsubscribeStudents) {
+            unsubscribeStudents();
+            unsubscribeStudents = null;
+          }
+          students = [];
+          document.getElementById("app-shell").classList.add("hidden");
+          document.getElementById("login-view").classList.remove("hidden");
+        }
+      });
+    }
+
+    // 1. تنفيذ تسجيل الدخول أو إنشاء حساب عبر Firebase Auth
+    document.getElementById("login-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!auth) return;
+
+      const email = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+      const submitBtn = document.getElementById("auth-submit-btn");
+
+      document.getElementById("auth-error").classList.add("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري التحقق...";
+
+      try {
+        localStorage.setItem("alnoor_user_role", role);
+        if (isRegisterMode) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        console.error("Auth Error:", err);
+        let friendlyMsg = "فشل تسجيل الدخول: تأكدي من البريد الإلكتروني وكلمة المرور.";
+        if (err.code === "auth/email-already-in-use") friendlyMsg = "هذا البريد الإلكتروني مسجل مسبقاً.";
+        else if (err.code === "auth/weak-password") friendlyMsg = "كلمة المرور يجب أن تتكون من 6 أحرف على الأقل.";
+        else if (err.code === "auth/invalid-credential") friendlyMsg = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        else if (err.code === "auth/operation-not-allowed") friendlyMsg = "يرجى تفعيل Email/Password من قسم Authentication في لوحة Firebase.";
+        showAuthError(friendlyMsg);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = isRegisterMode ? "إنشاء الحساب والدخول" : "تسجيل الدخول إلى النظام";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async function () {
+      if (auth) await signOut(auth);
+    });
+
+    // الاستماع الفوري لقاعدة بيانات Firestore
+    function listenToStudents() {
+      if (unsubscribeStudents) unsubscribeStudents();
+      const q = query(collection(db, "students"), orderBy("createdAt", "desc"));
+      unsubscribeStudents = onSnapshot(
+        q,
+        (snapshot) => {
+          students = snapshot.docs.map((docSnap) => ({
+            docId: docSnap.id,
+            ...docSnap.data()
+          }));
+          document.getElementById("cloud-status").textContent = "☁️ متصل بالسحابة (مزامنة فورية)";
+          document.getElementById("db-error-banner").classList.add("hidden");
+          refreshAll();
+        },
+        (error) => {
+          console.error("Firestore Snapshot Error:", error);
+          document.getElementById("db-error-banner").classList.remove("hidden");
+          document.getElementById("cloud-status").textContent = "⚠️ خطأ في صلاحيات Firestore";
+        }
+      );
+    }
+
+    // 2. التنقل بين الواجهات
+    window.switchTab = function (targetId) {
+      const views = ["students-view", "register-view", "reports-view"];
+      views.forEach((id) => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(targetId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn[data-target]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === targetId);
+      });
+
+      if (targetId === "reports-view") renderReports();
+    };
+
+    document.querySelectorAll(".nav-btn[data-target]").forEach((btn) => {
+      btn.addEventListener("click", () => window.switchTab(btn.dataset.target));
+    });
+
+    // 3. عرض وتصفية جدول الطالبات
+    function renderStudents() {
+      const search = document.getElementById("search-input").value.trim().toLowerCase();
+      const gradeFilter = document.getElementById("grade-filter").value;
+      const tbody = document.getElementById("students-tbody");
+      tbody.innerHTML = "";
+
+      const filtered = students.filter((st) => {
+        const matchesSearch = (st.name || "").toLowerCase().includes(search) || (st.id || "").includes(search);
+        const matchesGrade = gradeFilter === "all" || st.grade === gradeFilter;
+        return matchesSearch && matchesGrade;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:24px;">لا توجد بيانات طالبات مطابقة حالياً.</td></tr>`;
+      } else {
+        filtered.forEach((st) => {
+          let trackBadge = "badge-gen";
+          if (st.track === "علمي") trackBadge = "badge-sci";
+          else if (st.track === "أدبي") trackBadge = "badge-lit";
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${st.id}</strong></td>
+            <td>${st.name}</td>
+            <td>${st.grade}</td>
+            <td><span class="badge ${trackBadge}">${st.track}</span></td>
+            <td><strong>${st.gpa}%</strong></td>
+            <td dir="ltr" style="text-align:right;">${st.phone}</td>
+            <td><span class="badge badge-active">منتظمة</span></td>
+            <td>
+              <div class="action-group">
+                <button class="btn-edit" onclick="window.openEditModal('${st.docId}')">تعديل</button>
+                <button class="btn-delete" onclick="window.deleteStudent('${st.docId}')">حذف</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("stat-total").textContent = students.length;
+      document.getElementById("stat-sci").textContent = students.filter((s) => s.track === "علمي").length;
+      document.getElementById("stat-lit").textContent = students.filter((s) => s.track === "أدبي").length;
+      document.getElementById("stat-top").textContent = students.filter((s) => Number(s.gpa) >= 90).length;
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderStudents);
+    document.getElementById("grade-filter").addEventListener("change", renderStudents);
+
+    // 4. إضافة طالبة جديدة إلى Firestore
+    document.getElementById("register-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const idVal = document.getElementById("st-id").value.trim();
+
+      if (students.some((s) => s.id === idVal)) {
+        alert("تنبيه: الرقم الأكاديمي مسجل مسبقاً لطالبة أخرى!");
+        return;
+      }
+
+      const saveBtn = document.getElementById("save-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "جاري الحفظ...";
+
+      try {
+        await addDoc(collection(db, "students"), {
+          name: document.getElementById("st-name").value.trim(),
+          id: idVal,
+          grade: document.getElementById("st-grade").value,
+          track: document.getElementById("st-track").value,
+          gpa: parseFloat(document.getElementById("st-gpa").value),
+          phone: document.getElementById("st-phone").value.trim(),
+          notes: document.getElementById("st-notes").value.trim(),
+          createdAt: serverTimestamp()
+        });
+
+        this.reset();
+        const alertBox = document.getElementById("register-alert");
+        alertBox.classList.remove("hidden");
+        setTimeout(() => alertBox.classList.add("hidden"), 3500);
+      } catch (err) {
+        console.error("Error adding student:", err);
+        alert("حدث خطأ أثناء الحفظ: " + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ وتسجيل الطالبة";
+      }
+    });
+
+    // 5. فتح نافذة التعديل وحفظ التحديث في Firestore
+    window.openEditModal = function (docId) {
+      const st = students.find((s) => s.docId === docId);
+      if (!st) return;
+
+      document.getElementById("edit-doc-id").value = st.docId;
+      document.getElementById("edit-name").value = st.name || "";
+      document.getElementById("edit-id").value = st.id || "";
+      document.getElementById("edit-grade").value = st.grade || "الأول الثانوي";
+      document.getElementById("edit-track").value = st.track || "علمي";
+      document.getElementById("edit-gpa").value = st.gpa ?? 90;
+      document.getElementById("edit-phone").value = st.phone || "";
+      document.getElementById("edit-notes").value = st.notes || "";
+
+      document.getElementById("edit-modal").classList.remove("hidden");
+    };
+
+    window.closeEditModal = function () {
+      document.getElementById("edit-modal").classList.add("hidden");
+    };
+
+    document.getElementById("edit-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const docId = document.getElementById("edit-doc-id").value;
+      const newIdVal = document.getElementById("edit-id").value.trim();
+
+      if (students.some((s) => s.id === newIdVal && s.docId !== docId)) {
+        alert("تنبيه: الرقم الأكاديمي مستخدم لطالبة أخرى!");
+        return;
+      }
+
+      const updateBtn = document.getElementById("update-btn");
+      updateBtn.disabled = true;
+      updateBtn.textContent = "جاري التحديث...";
+
+      try {
+        await updateDoc(doc(db, "students", docId), {
+          name: document.getElementById("edit-name").value.trim(),
+          id: newIdVal,
+          grade: document.getElementById("edit-grade").value,
+          track: document.getElementById("edit-track").value,
+          gpa: parseFloat(document.getElementById("edit-gpa").value),
+          phone: document.getElementById("edit-phone").value.trim(),
+          notes: document.getElementById("edit-notes").value.trim()
+        });
+        window.closeEditModal();
+      } catch (err) {
+        console.error("Error updating student:", err);
+        alert("تعذر تحديث البيانات: " + err.message);
+      } finally {
+        updateBtn.disabled = false;
+        updateBtn.textContent = "حفظ التعديلات";
+      }
+    });
+
+    // 6. حذف طالبة من Firestore
+    window.deleteStudent = async function (docId) {
+      if (!confirm("هل أنتِ متأكدة من حذف سجل هذه الطالبة نهائياً من السحابة؟")) return;
+      try {
+        await deleteDoc(doc(db, "students", docId));
+      } catch (err) {
+        console.error("Error deleting student:", err);
+        alert("تعذر حذف الطالبة: " + err.message);
+      }
+    };
+
+    // 7. تحديث صفحة التقارير
+    function renderReports() {
+      const total = students.length;
+      const avg = total
+        ? (students.reduce((sum, s) => sum + Number(s.gpa || 0), 0) / total).toFixed(1)
+        : 0;
+      const honorStudents = students
+        .filter((s) => Number(s.gpa) >= 90)
+        .sort((a, b) => Number(b.gpa) - Number(a.gpa));
+
+      document.getElementById("rep-avg-gpa").textContent = avg + "%";
+      document.getElementById("rep-honor-count").textContent = honorStudents.length;
+
+      const grades = ["الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"];
+      const distContainer = document.getElementById("grade-distribution");
+      distContainer.innerHTML = "";
+
+      grades.forEach((grade) => {
+        const count = students.filter((s) => s.grade === grade).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        distContainer.innerHTML += `
+          <div class="progress-row">
+            <div class="progress-label">
+              <span>${grade}</span>
+              <span>${count} طالبة (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const honorTbody = document.getElementById("honor-tbody");
+      honorTbody.innerHTML = "";
+
+      if (honorStudents.length === 0) {
+        honorTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد طالبات بمعدل 90% فأعلى حالياً.</td></tr>`;
+      } else {
+        honorStudents.forEach((st, idx) => {
+          const rating = Number(st.gpa) >= 95 ? "ممتاز مرتفع" : "ممتاز";
+          honorTbody.innerHTML += `
+            <tr>
+              <td><strong>#${idx + 1}</strong></td>
+              <td>${st.name}</td>
+              <td>${st.grade}</td>
+              <td>${st.track}</td>
+              <td><strong>${st.gpa}%</strong></td>
+              <td><span class="badge badge-active">${rating}</span></td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    function refreshAll() {
+      renderStudents();
+      renderReports();
+    }
+  </script>
+</body>
+</html>
